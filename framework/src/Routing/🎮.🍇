@@ -1,0 +1,23 @@
+📗
+  🎮 The base controller. Extend it, override 🎬 and 🏷 with ✒️.
+
+  PHP has method dispatch. We have it too, but `[UserController::class, 'show']`
+  needs a string somewhere, so every controller gets an action name and
+  decides for itself with ↪️.
+
+  (This was a 🐊 protocol, until we learned that protocol methods in
+  Emojicode 1.0 beta 2 cannot raise errors. Inheritance it is.)
+📗
+🐇 🎮 🍇
+  🆕 🍇🍉
+
+  📗 Runs *action* and returns the response. 📗
+  ❗️ 🎬 action 🔡 request 📨 ➡️ 📤 🚧🚧 🍇
+    🚨 🆕💥 500 🔤Action [🧲action🧲] not found on [🧲🏷👇❗️🧲].🔤❗️
+  🍉
+
+  📗 The controller's name, for `😁tisan route:list`. No reflection here. 📗
+  ❗️ 🏷 ➡️ 🔡 🍇
+    ↩️ 🔤🎮🔤
+  🍉
+🍉

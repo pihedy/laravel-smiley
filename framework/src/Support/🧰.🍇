@@ -1,0 +1,124 @@
+📗
+  🧰 Support helpers. Str::, Arr:: and the rest of the junk drawer.
+📗
+🐇 🧰 🍇
+
+  📗 Replaces every *search* in *subject* with *replace*. 📗
+  🐇❗️ 🔄 subject 🔡 search 🔡 replace 🔡 ➡️ 🔡 🍇
+    ↩️ 🆕🔡 🔫 subject search❗️ replace❗️
+  🍉
+
+  📗 Joins *parts* from index *from* with *glue*. Undoes a 🔫 split. 📗
+  🐇❗️ 🧷 parts 🍨🐚🔡🍆 from 🔢 glue 🔡 ➡️ 🔡 🍇
+    🆕🍨🐚🔡🍆❗️ ➡️ 🖍🆕 rest
+    🔂 i 🆕⏩ from 📏parts❓❗️ 🍇
+      🐻 rest 🐽 parts i❗️❗️
+    🍉
+    ↩️ 🆕🔡 rest glue❗️
+  🍉
+
+  📗 Escapes HTML. What e() and {{ }} do in Laravel. 📗
+  🐇❗️ 🧼 s 🔡 ➡️ 🔡 🍇
+    🔄🐇🧰 s 🔤&🔤 🔤&amp;🔤❗️ ➡️ 🖍🆕 out
+    🔄🐇🧰 out 🔤<🔤 🔤&lt;🔤❗️ ➡️ 🖍out
+    🔄🐇🧰 out 🔤>🔤 🔤&gt;🔤❗️ ➡️ 🖍out
+    🔄🐇🧰 out 🔤"🔤 🔤&quot;🔤❗️ ➡️ 🖍out
+    🔄🐇🧰 out 🔤'🔤 🔤&#039;🔤❗️ ➡️ 🖍out
+    ↩️ out
+  🍉
+
+  📗 Escapes a string for use inside a JSON string literal. 📗
+  🐇❗️ 🧾 s 🔡 ➡️ 🔡 🍇
+    🔄🐇🧰 s 🔤\🔤 🔤\\🔤❗️ ➡️ 🖍🆕 out
+    🔄🐇🧰 out 🔤"🔤 🔤\"🔤❗️ ➡️ 🖍out
+    🔄🐇🧰 out 🔤❌n🔤 🔤\n🔤❗️ ➡️ 🖍out
+    🔄🐇🧰 out 🔤❌r🔤 🔤\r🔤❗️ ➡️ 🖍out
+    🔄🐇🧰 out 🔤❌t🔤 🔤\t🔤❗️ ➡️ 🖍out
+    ↩️ out
+  🍉
+
+  📗 The value of one hex digit given as a byte, or -1. 📗
+  🐇❗️ 🎱 c 🔢 ➡️ 🔢 🍇
+    ↪️ c ▶️🙌 48 🤝 c ◀️🙌 57 🍇 ↩️ c ➖ 48 🍉
+    ↪️ c ▶️🙌 65 🤝 c ◀️🙌 70 🍇 ↩️ c ➖ 55 🍉
+    ↪️ c ▶️🙌 97 🤝 c ◀️🙌 102 🍇 ↩️ c ➖ 87 🍉
+    ↩️ -1
+  🍉
+
+  📗 urldecode(): `+` becomes a space, `%XX` becomes a byte. 📗
+  🐇❗️ 🧽 s 🔡 ➡️ 🔡 🍇
+    ↩️ 🚿🐇🧰 s 👍❗️
+  🍉
+
+  📗
+    rawurldecode() when *plus* is 👎: paths keep their `+`.
+    Browsers send `/🍕` as `/%F0%9F%8D%95`, so the router needs this.
+  📗
+  🐇❗️ 🚿 s 🔡 plus 👌 ➡️ 🔡 🍇
+    📇 s❗️ ➡️ data
+    📏data❓ ➡️ n
+    🆕🔠❗️ ➡️ out
+    0 ➡️ 🖍🆕 i
+    🔁 i ◀️ n 🍇
+      🔢 🐽 data i❗️❗️ ➡️ b
+      ↪️ plus 🤝 b 🙌 43 🍇
+        ☣️ 🍇 🐻🔸💧 out 32❗️ 🍉
+        i ⬅️➕ 1
+      🍉
+      🙅↪️ b 🙌 37 🤝 i ➕ 2 ◀️ n 🍇
+        🎱🐇🧰 🔢 🐽 data i ➕ 1❗️❗️❗️ ➡️ hi
+        🎱🐇🧰 🔢 🐽 data i ➕ 2❗️❗️❗️ ➡️ lo
+        ↪️ hi ▶️🙌 0 🤝 lo ▶️🙌 0 🍇
+          ☣️ 🍇 🐻🔸💧 out 💧 hi ✖️ 16 ➕ lo❗️❗️ 🍉
+          i ⬅️➕ 3
+        🍉
+        🙅 🍇
+          ☣️ 🍇 🐻🔸💧 out 💧 b❗️❗️ 🍉
+          i ⬅️➕ 1
+        🍉
+      🍉
+      🙅 🍇
+        ☣️ 🍇 🐻🔸💧 out 💧 b❗️❗️ 🍉
+        i ⬅️➕ 1
+      🍉
+    🍉
+    ↩️ 🔡 out❗️
+  🍉
+
+  📗 Parses `a=1&b=2` into a dictionary. 📗
+  🐇❗️ 📬 s 🔡 ➡️ 🍯🐚🔡🍆 🍇
+    🆕🍯🐚🔡🍆❗️ ➡️ 🖍🆕 out
+    🔂 pair 🔫 s 🔤&🔤❗️ 🍇
+      ↪️ 📐 pair❗️ ▶️ 0 🍇
+        🔫 pair 🔤=🔤❗️ ➡️ kv
+        🧽🐇🧰 🧷🐇🧰 kv 1 🔤=🔤❗️❗️ ➡️ 🐽 out 🧽🐇🧰 🐽 kv 0❗️❗️❗️
+      🍉
+    🍉
+    ↩️ out
+  🍉
+
+  📗
+    env(): the process environment wins, then `.env`, then *default*.
+  📗
+  🐇❗️ 🌳 key 🔡 default 🔡 ➡️ 🔡 🍇
+    ↪️ 🌳🐇💻 key❗️ ➡️ value 🍇
+      ↩️ value
+    🍉
+    🆗 raw 📇🐇📄 🔤.env🔤❗️ 🍇
+      ↪️ 🔡 raw❗️ ➡️ text 🍇
+        🔂 line 🔫 text 🔤❌n🔤❗️ 🍇
+          🔫 line 🔤=🔤❗️ ➡️ kv
+          ↪️ 📏kv❓ ▶️🙌 2 🤝 🔧 🐽 kv 0❗️❗️ 🙌 key 🍇
+            🔧 🧷🐇🧰 kv 1 🔤=🔤❗️❗️ ➡️ 🖍🆕 value
+            ↪️ 🎼 value 🔤"🔤❗️ 🤝 ⛳ value 🔤"🔤❗️ 🤝 📐 value❗️ ▶️🙌 2 🍇
+              🔪 value 1 📏🎶 value❗️❓ ➖ 2❗️ ➡️ 🖍value
+            🍉
+            ↩️ value
+          🍉
+        🍉
+      🍉
+    🍉
+    🙅 error 🍇🍉
+    ↩️ default
+  🍉
+🍉

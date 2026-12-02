@@ -1,0 +1,114 @@
+📗
+  🎤 The console kernel. `😁tisan` hands the commands it cannot do in bash
+  to this, through the same binary that serves the web. One binary.
+  One love.
+📗
+🐇 🎤 🍇
+
+  📗 Runs the command in `args`. 📗
+  🐇❗️ 🎤 app 🏭 args 🍨🐚🔡🍆 🍇
+    🔤serve🔤 ➡️ 🖍🆕 command
+    ↪️ 📏args❓ ▶️ 1 🍇
+      🐽 args 1❗️ ➡️ 🖍command
+    🍉
+
+    ↪️ command 🙌 🔤serve🔤 🍇
+      8000 ➡️ 🖍🆕 port
+      ↪️ 🔢 🌳🐇🧰 🔤SERVER_PORT🔤 🔤8000🔤❗️ 10❗️ ➡️ p 🍇
+        p ➡️ 🖍port
+      🍉
+      8 ➡️ 🖍🆕 workers
+      ↪️ 🔢 🌳🐇🧰 🔤WORKERS🔤 🔤8🔤❗️ 10❗️ ➡️ w 🍇
+        ↪️ w ▶️ 0 🍇
+          w ➡️ 🖍workers
+        🍉
+      🍉
+      💭 The port the host sees, which Docker may map to something else.
+      🌳🐇🧰 🔤APP_PORT🔤 🔤🧲port🧲🔤❗️ ➡️ shownPort
+      🌊 app port workers shownPort❗️
+    🍉
+    🙅↪️ command 🙌 🔤route:list🔤 🍇
+      📜🐇🎤 🧭 app❗️❗️
+    🍉
+    🙅↪️ command 🙌 🔤call🔤 🍇
+      🔤GET🔤 ➡️ 🖍🆕 verb
+      🔤/🔤 ➡️ 🖍🆕 target
+      🔤🔤 ➡️ 🖍🆕 body
+      ↪️ 📏args❓ ▶️ 2 🍇 📫 🐽 args 2❗️❗️ ➡️ 🖍verb 🍉
+      ↪️ 📏args❓ ▶️ 3 🍇 🐽 args 3❗️ ➡️ 🖍target 🍉
+      ↪️ 📏args❓ ▶️ 4 🍇 🐽 args 4❗️ ➡️ 🖍body 🍉
+      👄 🔡 🧪 app verb target body❗️❗️❗️
+    🍉
+    🙅↪️ command 🙌 🔤migrate🔤 🍇
+      🆗 🆙🐇🐣❗️ 🍇🍉
+      🙅 error 🍇
+        🆘🐇🎤 💬 error❗️❗️
+      🍉
+    🍉
+    🙅↪️ command 🙌 🔤db:seed🔤 🍇
+      🆗 🌱🐇🌻❗️ 🍇
+        😀 🔤  🌱 Database seeding completed successfully.🔤❗️
+      🍉
+      🙅 error 🍇
+        🆘🐇🎤 💬 error❗️❗️
+      🍉
+    🍉
+    🙅↪️ command 🙌 🔤inspire🔤 🍇
+      💡🐇🎤❗️
+    🍉
+    🙅 🍇
+      🆘🐇🎤 🔤Command ❌🔤🧲command🧲❌🔤 is not defined. 🤷🔤❗️
+    🍉
+  🍉
+
+  📗 Prints an error and exits with 1. 📗
+  🐇❗️ 🆘 message 🔡 🍇
+    😀 🔤❌n  💥 ERROR 🧲message🧲❌n🔤❗️
+    🚪🐇💻 1❗️
+  🍉
+
+  📗 Pads *s* with dots, like Laravel's console output. 📗
+  🐇❗️ 🏓 s 🔡 width 🔢 ➡️ 🔡 🍇
+    🆕🔠❗️ ➡️ out
+    🐻 out s❗️
+    🐻 out 🔤 🔤❗️
+    📏🎶 s❗️❓ ➡️ used
+    🔂 i 🆕⏩ used width❗️ 🍇
+      🐻 out 🔤.🔤❗️
+    🍉
+    ↩️ 🔡 out❗️
+  🍉
+
+  📗 route:list 📗
+  🐇❗️ 📜 router 🧭 🍇
+    😀 🔤🔤❗️
+    🔂 route 📜 router❗️ 🍇
+      🚦 route❗️ ➡️ verb
+      ↪️ verb 🙌 🔤GET🔤 🍇
+        👄 🔤  🟦 GET|HEAD  🔤❗️
+      🍉
+      🙅 🍇
+        👄 🔤  🟨 🧲verb🧲      🔤❗️
+      🍉
+      😀 🔤🧲🏓🐇🎤 📍 route❗️ 48❗️🧲 🧲🏷 route❗️🧲🔤❗️
+    🍉
+    😀 🔤❌n  Showing [🧲📏📜 router❗️❓🧲] routes. Each one hand-crafted. 🤌❌n🔤❗️
+  🍉
+
+  📗 inspire 📗
+  🐇❗️ 💡 🍇
+    🍿
+      🔤🧩🤏 = 🧠👑 — Leonardo da Vinci🔤
+      🔤🤏 ➡️ 😊🏡 — Marcus Aurelius🔤
+      🔤💎 ▶️ 🔢 — Seneca🔤
+      🔤🏁👍 = ½✅ — Aristotle🔤
+      🔤💎 ≠ 🍰 — Theodore Roosevelt🔤
+      🔤🚢😎 📖🤷 — Laravel Smiley🔤
+      🔤🤖✍️ 🧑‍💻👀❓ 🙅 — Laravel Smiley🔤
+    🍆 ➡️ quotes
+    🔢 🆕🎰❗️ 0 📏quotes❓ ➖ 1❗️ ➡️ index
+    🐽 quotes index❗️ ➡️ quote
+    😀 🔤❌n  “🧲quote🧲”❌n🔤❗️
+    😀 🔤  (Translation is left as an exercise to your agent.)❌n🔤❗️
+  🍉
+🍉

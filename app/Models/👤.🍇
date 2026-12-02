@@ -1,0 +1,73 @@
+📗
+  👤 The User model. Eloquent, in the sense that it speaks emoji.
+📗
+🐇 👤 🍇
+  🖍🆕 attributes 🍯🐚🔡🍆
+
+  🆕 🍼 attributes 🍯🐚🔡🍆 🍇🍉
+
+  📗 The table behind the model. 📗
+  🐇❗️ 🥫 ➡️ 🥫 🍇
+    ↩️ 🆕🥫 🔤users🔤❗️
+  🍉
+
+  📗 User::all() 📗
+  🐇❗️ 📚 ➡️ 🍨🐚👤🍆 🚧🚧 🍇
+    🆕🍨🐚👤🍆❗️ ➡️ 🖍🆕 users
+    🔂 row 🔺📚 🥫🐇👤❗️❗️ 🍇
+      🐻 users 🆕👤 row❗️❗️
+    🍉
+    ↩️ users
+  🍉
+
+  📗 User::find($id) 📗
+  🐇❗️ 🔎 id 🔡 ➡️ 🍬👤 🚧🚧 🍇
+    ↪️ 🔺🔎 🥫🐇👤❗️ id❗️ ➡️ row 🍇
+      ↩️ 🆕👤 row❗️
+    🍉
+    ↩️ 🤷‍♀️
+  🍉
+
+  📗 User::findOrFail($id) 📗
+  🐇❗️ 🔍 id 🔡 ➡️ 👤 🚧🚧 🍇
+    ↪️ 🔺🔎🐇👤 id❗️ ➡️ user 🍇
+      ↩️ user
+    🍉
+    🚨 🆕💥 404 🔤No query results for model [👤] 🧲id🧲.🔤❗️
+  🍉
+
+  📗 User::create([...]) 📗
+  🐇❗️ ✨ name 🔡 email 🔡 ➡️ 👤 🚧🚧 🍇
+    🕰🐇💻❗️ ➡️ now
+    🍿
+      🔤name🔤 ➡️ name
+      🔤email🔤 ➡️ email
+      🔤created_at🔤 ➡️ 🔤🧲now🧲🔤
+    🍆 ➡️ 🖍🆕 values
+    🔺💾 🥫🐇👤❗️ values❗️ ➡️ id
+    id ➡️ 🐽 values 🔤id🔤❗️
+    ↩️ 🆕👤 values❗️
+  🍉
+
+  📗 $user->name 📗
+  ❗️ 🏷 key 🔡 ➡️ 🔡 🍇
+    ↪️ 🐽 attributes key❗️ ➡️ value 🍇
+      ↩️ value
+    🍉
+    ↩️ 🔤🔤
+  🍉
+
+  📗 $user->toArray() 📗
+  ❗️ 📋 ➡️ 🍯🐚🔡🍆 🍇
+    ↩️ attributes
+  🍉
+
+  📗 $user->toJson() 📗
+  ❗️ 🧾 ➡️ 🔡 🍇
+    🏷👇 🔤id🔤❗️ ➡️ id
+    🧾🐇🧰 🏷👇 🔤name🔤❗️❗️ ➡️ name
+    🧾🐇🧰 🏷👇 🔤email🔤❗️❗️ ➡️ email
+    🏷👇 🔤created_at🔤❗️ ➡️ createdAt
+    ↩️ 🔤{"id":🧲id🧲,"name":"🧲name🧲","email":"🧲email🧲","created_at":🧲createdAt🧲}🔤
+  🍉
+🍉

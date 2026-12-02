@@ -1,0 +1,14 @@
+💭 routes/🌐.🍇 (web.php)
+
+🐇 🌐 🍇
+  🐇❗️ 🧩 route 🧭 🍇
+    🆕🏠❗️ ➡️ welcome
+    🆕👥❗️ ➡️ users
+
+    👀 route 🔤/🔤 welcome 🔤index🔤❗️
+    👀 route 🔤/😁🔤 welcome 🔤index🔤❗️
+    👀 route 🔤/users🔤 users 🔤index🔤❗️
+    👀 route 🔤/users/{id}🔤 users 🔤show🔤❗️
+    📮 route 🔤/users🔤 users 🔤store🔤❗️
+  🍉
+🍉

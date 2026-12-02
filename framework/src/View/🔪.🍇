@@ -1,0 +1,82 @@
+📗
+  🔪 Blade. Templates live in `resources/views/*.🔪.html`.
+
+  Supported:
+  - `{{ key }}` echoes an escaped value
+  - `{!! key !!}` echoes a raw value
+
+  Not supported yet: everything else. An agent is assigned.
+📗
+🐇 🔪 🍇
+
+  📗 Renders the view *name* (`users.show`) with *data*. 📗
+  🐇❗️ 🎨 name 🔡 data 🍯🐚🔡🍆 ➡️ 🔡 🚧🚧 🍇
+    🆕🔡 🔫 name 🔤.🔤❗️ 🔤/🔤❗️ ➡️ relative
+    🔤resources/views/🧲relative🧲.🔪.html🔤 ➡️ path
+    🆗 raw 📇🐇📄 path❗️ 🍇
+      ↪️ 🔡 raw❗️ ➡️ template 🍇
+        ↩️ 🖌🐇🔪 template data❗️
+      🍉
+      🚨 🆕💥 500 🔤View [🧲name🧲] is not valid UTF-8.🔤❗️
+    🍉
+    🙅 error 🍇
+      🚨 🆕💥 500 🔤View [🧲name🧲] not found.🔤❗️
+    🍉
+  🍉
+
+  📗 Compiles and renders in one go. There is no cache. There is no need. 📗
+  🐇❗️ 🖌 template 🔡 data 🍯🐚🔡🍆 ➡️ 🔡 🍇
+    🆕🔠❗️ ➡️ out
+    🔫 template 🔤{!!🔤❗️ ➡️ chunks
+    🔂 i 🆕⏩ 0 📏chunks❓❗️ 🍇
+      🐽 chunks i❗️ ➡️ chunk
+      ↪️ i 🙌 0 🍇
+        🐻 out 🎀🐇🔪 chunk data❗️❗️
+      🍉
+      🙅 🍇
+        🔫 chunk 🔤!!}🔤❗️ ➡️ parts
+        ↪️ 📏parts❓ ◀️ 2 🍇
+          🐻 out 🔤{!!🔤❗️
+          🐻 out 🎀🐇🔪 chunk data❗️❗️
+        🍉
+        🙅 🍇
+          🐻 out 🔎🐇🔪 data 🔧 🐽 parts 0❗️❗️❗️❗️
+          🐻 out 🎀🐇🔪 🧷🐇🧰 parts 1 🔤!!}🔤❗️ data❗️❗️
+        🍉
+      🍉
+    🍉
+    ↩️ 🔡 out❗️
+  🍉
+
+  📗 The `{{ }}` pass. 📗
+  🐇❗️ 🎀 template 🔡 data 🍯🐚🔡🍆 ➡️ 🔡 🍇
+    🆕🔠❗️ ➡️ out
+    🔫 template 🔤{{🔤❗️ ➡️ chunks
+    🔂 i 🆕⏩ 0 📏chunks❓❗️ 🍇
+      🐽 chunks i❗️ ➡️ chunk
+      ↪️ i 🙌 0 🍇
+        🐻 out chunk❗️
+      🍉
+      🙅 🍇
+        🔫 chunk 🔤}}🔤❗️ ➡️ parts
+        ↪️ 📏parts❓ ◀️ 2 🍇
+          🐻 out 🔤{{🔤❗️
+          🐻 out chunk❗️
+        🍉
+        🙅 🍇
+          🐻 out 🧼🐇🧰 🔎🐇🔪 data 🔧 🐽 parts 0❗️❗️❗️❗️❗️
+          🐻 out 🧷🐇🧰 parts 1 🔤}}🔤❗️❗️
+        🍉
+      🍉
+    🍉
+    ↩️ 🔡 out❗️
+  🍉
+
+  📗 A value from the view data. Missing keys render as nothing. 📗
+  🐇❗️ 🔎 data 🍯🐚🔡🍆 key 🔡 ➡️ 🔡 🍇
+    ↪️ 🐽 data key❗️ ➡️ value 🍇
+      ↩️ value
+    🍉
+    ↩️ 🔤🔤
+  🍉
+🍉

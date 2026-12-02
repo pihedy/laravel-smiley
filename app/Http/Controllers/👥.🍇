@@ -1,0 +1,73 @@
+📗
+  👥 UserController
+
+  PHP has method dispatch. So do we, but the router hands us a string,
+  so here is a ↪️ for every action.
+📗
+🐇 👥 🎮 🍇
+
+
+  ✒️❗️ 🏷 ➡️ 🔡 🍇
+    ↩️ 🔤👥🔤
+  🍉
+
+  ✒️❗️ 🎬 action 🔡 request 📨 ➡️ 📤 🚧🚧 🍇
+    ↪️ action 🙌 🔤index🔤 🍇
+      ↩️ 🔺📚👇 request❗️
+    🍉
+    ↪️ action 🙌 🔤show🔤 🍇
+      ↩️ 🔺👀👇 request❗️
+    🍉
+    ↪️ action 🙌 🔤store🔤 🍇
+      ↩️ 🔺💾👇 request❗️
+    🍉
+    ↩️ 🔺⤴️🎬 action request❗️
+  🍉
+
+  📗 GET /users 📗
+  ❗️ 📚 request 📨 ➡️ 📤 🚧🚧 🍇
+    🆕🔠❗️ ➡️ rows
+    🔺📚🐇👤❗️ ➡️ users
+    🔂 user users 🍇
+      🐻 rows 🔺🎨🐇🔪 🔤users._row🔤 📋 user❗️❗️❗️
+    🍉
+    🍿
+      🔤rows🔤 ➡️ 🔡 rows❗️
+      🔤count🔤 ➡️ 🔤🧲📏users❓🧲🔤
+    🍆 ➡️ data
+    ↩️ 🔺🎨🐇📤 🔤users.index🔤 data❗️
+  🍉
+
+  📗 GET /users/{id} 📗
+  ❗️ 👀 request 📨 ➡️ 📤 🚧🚧 🍇
+    🍺 📎 request 🔤id🔤❗️ ➡️ id
+    ↪️ 🔢 id 10❗️ 🙌 🤷‍♀️ 🍇
+      🚨 🆕💥 500 🔤TypeError: expected 🔢, got ❌🔤🧲id🧲❌🔤.🔤❗️
+    🍉
+    🔺🔍🐇👤 id❗️ ➡️ user
+    ↩️ 🔺🎨🐇📤 🔤users.show🔤 📋 user❗️❗️
+  🍉
+
+  📗 POST /users 📗
+  ❗️ 💾 request 📨 ➡️ 📤 🚧🚧 🍇
+    🔤🔤 ➡️ 🖍🆕 name
+    ↪️ 📥 request 🔤name🔤❗️ ➡️ value 🍇
+      🔧 value❗️ ➡️ 🖍name
+    🍉
+    🔤🔤 ➡️ 🖍🆕 email
+    ↪️ 📥 request 🔤email🔤❗️ ➡️ value 🍇
+      🔧 value❗️ ➡️ 🖍email
+    🍉
+
+    ↪️ 📐 name❗️ 🙌 0 🍇
+      🚨 🆕💥 422 🔤The name field is required.🔤❗️
+    🍉
+    ↪️ 🔍 email 🔤@🔤❗️ 🙌 🤷‍♀️ 🍇
+      🚨 🆕💥 422 🔤The email field must be a valid email address. It needs an @. We checked.🔤❗️
+    🍉
+
+    🔺✨🐇👤 name email❗️ ➡️ user
+    🏷 user 🔤id🔤❗️ ➡️ id
+    ↩️ 🔀🐇📤 🔤/users/🧲id🧲🔤❗️
+  🍉
+🍉

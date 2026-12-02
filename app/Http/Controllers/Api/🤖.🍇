@@ -1,0 +1,27 @@
+📗
+  🤖 Api\UserController. JSON, assembled by hand, with love.
+📗
+🐇 🤖 🎮 🍇
+
+
+  ✒️❗️ 🏷 ➡️ 🔡 🍇
+    ↩️ 🔤🤖🔤
+  🍉
+
+  ✒️❗️ 🎬 action 🔡 request 📨 ➡️ 📤 🚧🚧 🍇
+    ↪️ action 🙌 🔤index🔤 🍇
+      🆕🍨🐚🔡🍆❗️ ➡️ 🖍🆕 items
+      🔂 user 🔺📚🐇👤❗️ 🍇
+        🐻 items 🧾 user❗️❗️
+      🍉
+      🆕🔡 items 🔤,🔤❗️ ➡️ joined
+      ↩️ 🧾🐇📤 🔤{"data":[🧲joined🧲]}🔤 200❗️
+    🍉
+    ↪️ action 🙌 🔤show🔤 🍇
+      🍺 📎 request 🔤id🔤❗️ ➡️ id
+      🔺🔍🐇👤 id❗️ ➡️ user
+      ↩️ 🧾🐇📤 🔤{"data":🧲🧾 user❗️🧲}🔤 200❗️
+    🍉
+    ↩️ 🔺⤴️🎬 action request❗️
+  🍉
+🍉

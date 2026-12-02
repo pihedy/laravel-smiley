@@ -1,0 +1,152 @@
+📗
+  🏭 The application. Also the HTTP kernel. Also the web server.
+
+  Laravel needs PHP-FPM and nginx. Laravel Octane keeps the app in memory.
+  We open a TCP socket and parse HTTP by hand, which is the same thing
+  with fewer dependencies.
+📗
+🐇 🏭 🍇
+  🖍🆕 router 🧭
+
+  🆕 🍇
+    🆕🧭❗️ ➡️ 🖍router
+  🍉
+
+  📗 The router, so routes/ can register with it. 📗
+  ❗️ 🧭 ➡️ 🧭 🍇
+    ↩️ router
+  🍉
+
+  📗 The HTTP kernel: request in, response out, errors become pages. 📗
+  ❗️ 🎬 request 📨 ➡️ 📤 🍇
+    🖍🆕 response 🍬📤
+    🆗 handled 🚀 router request❗️ 🍇
+      handled ➡️ 🖍response
+    🍉
+    🙅 error 🍇
+      🚑🐇💥 error request❗️ ➡️ 🖍response
+    🍉
+    🍺 response ➡️ final
+    🎀👇 final❗️
+    ↩️ final
+  🍉
+
+  📗
+    Global middleware. All of it.
+
+    It changes the response in place and returns nothing. A method that
+    returns its own parameter hands back an object the compiler has
+    already released. Ask us how we know.
+  📗
+  ❗️ 🎀 response 📤 🍇
+    🎩 response 🔤X-Powered-By: Emojicode/1.0-beta.2🔤❗️
+    🎩 response 🔤X-Vibe: 😁🔤❗️
+  🍉
+
+  📗 Runs a request without a socket. For tests and `😁tisan call`. 📗
+  ❗️ 🧪 verb 🔡 target 🔡 body 🔡 ➡️ 📤 🍇
+    🆕🍯🐚🔡🍆❗️ ➡️ 🖍🆕 headers
+    ↪️ 📐 body❗️ ▶️ 0 🍇
+      🔤application/x-www-form-urlencoded🔤 ➡️ 🐽 headers 🔤content-type🔤❗️
+    🍉
+    ↩️ 🎬👇 🆕📨 verb target headers body❗️❗️
+  🍉
+
+  📗
+    Listens on *port* until the end of time, or the next panic.
+
+    *workers* threads share the socket, like Octane's workers, minus the
+    Swoole. One worker is enough until a browser opens a connection and
+    says nothing, which browsers love to do. Handling a request takes the
+    🔐, so the router and the 🥫 only ever see one request at a time.
+  📗
+  ❗️ 🌊 port 🔢 workers 🔢 shownPort 🔡 🍇
+    🆗 server 🆕🏄 port❗️ 🍇
+      😀 🔤❌n  😁 Server running on [http://localhost:🧲shownPort🧲] with 🧲workers🧲 workers.❌n     Press Ctrl+C to stop the vibes.❌n🔤❗️
+      🆕🔐❗️ ➡️ lock
+      🆕🍨🐚🧵🍆❗️ ➡️ 🖍🆕 pool
+      🔂 i 🆕⏩ 0 workers❗️ 🍇
+        🐻 pool 🆕🧵 🍇🎍🥡
+          🔁 👍 🍇
+            🆗 client 🙋 server❗️ 🍇
+              🍽👇 client lock❗️
+              🚪 client❗️
+            🍉
+            🙅 error 🍇🍉
+          🍉
+        🍉❗️❗️
+      🍉
+      🔂 worker pool 🍇
+        🛂 worker❗️
+      🍉
+    🍉
+    🙅 error 🍇
+      😀 🔤  💥 Could not listen on port 🧲port🧲: 🧲💬 error❗️🧲🔤❗️
+      🚪🐇💻 1❗️
+    🍉
+  🍉
+
+  📗 Serves one connection: read, parse, handle, write, log. 📗
+  ❗️ 🍽 client 📞 lock 🔐 🍇
+    🆗 first 👂 client 65536❗️ 🍇
+      first ➡️ 🖍🆕 data
+      📇 🔤❌r❌n❌r❌n🔤❗️ ➡️ separator
+
+      🔍 data separator 0❗️ ➡️ 🖍🆕 headEnd
+      🔁 headEnd 🙌 🤷‍♀️ 🍇
+        🆗 more 👂 client 65536❗️ 🍇
+          data ➕ more ➡️ 🖍data
+        🍉
+        🙅 error 🍇
+          ↩️↩️
+        🍉
+        🔍 data separator 0❗️ ➡️ 🖍headEnd
+      🍉
+      🍺 headEnd ➡️ end
+
+      ↪️ 🔡 🔪 data 0 end❗️❗️ ➡️ head 🍇
+        🧪🐇📨 head 🔤🔤❗️ ➡️ peek
+        0 ➡️ 🖍🆕 length
+        ↪️ 🎩 peek 🔤content-length🔤❗️ ➡️ contentLength 🍇
+          ↪️ 🔢 contentLength 10❗️ ➡️ n 🍇
+            n ➡️ 🖍length
+          🍉
+        🍉
+        end ➕ 4 ➡️ bodyStart
+        🔁 📏data❓ ◀️ bodyStart ➕ length 🍇
+          🆗 more 👂 client 65536❗️ 🍇
+            data ➕ more ➡️ 🖍data
+          🍉
+          🙅 error 🍇
+            ↩️↩️
+          🍉
+        🍉
+
+        🔤🔤 ➡️ 🖍🆕 body
+        ↪️ 🔡 🔪 data bodyStart length❗️❗️ ➡️ decoded 🍇
+          decoded ➡️ 🖍body
+        🍉
+
+        🧪🐇📨 head body❗️ ➡️ request
+        🔒 lock❗️
+        🎬👇 request❗️ ➡️ response
+        🔡 response❗️ ➡️ 🖍🆕 wire
+        ↪️ 🚦 request❗️ 🙌 🔤HEAD🔤 🍇
+          🔝 response❗️ ➡️ 🖍wire
+        🍉
+        🔓 lock❗️
+        🆗 💬 client 📇 wire❗️❗️ 🍇🍉
+        🙅 error 🍇🍉
+
+        🎭🐇💥 🚦 response❓❗️ ➡️ mood
+        ↪️ 🚦 response❓ ◀️ 400 🍇
+          😀 🔤  😁 🧲🚦 request❗️🧲 🧲📍 request❗️🧲 → 🧲🚦 response❓🧲🔤❗️
+        🍉
+        🙅 🍇
+          😀 🔤  🧲mood🧲 🧲🚦 request❗️🧲 🧲📍 request❗️🧲 → 🧲🚦 response❓🧲🔤❗️
+        🍉
+      🍉
+    🍉
+    🙅 error 🍇🍉
+  🍉
+🍉

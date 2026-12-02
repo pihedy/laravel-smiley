@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ status }} {{ title }}</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #fbe9e7; color: #3e0f00; font-family: system-ui, sans-serif; }
+  main { max-width: 44rem; padding: 2rem; text-align: center; }
+  .emoji { font-size: 8rem; line-height: 1; }
+  h1 { margin: .5rem 0; }
+  .message { font-size: 1.15rem; }
+  pre { text-align: left; background: #3e0f00; color: #ffccbc; padding: 1rem 1.25rem; border-radius: .75rem; overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <div class="emoji">{{ emoji }}</div>
+  <h1>{{ status }} · {{ title }}</h1>
+  <p class="message">{{ message }}</p>
+  <pre>💥 Stack trace
+#0 🏁 public/🏁.🍇
+#1 🏭 🎬 {{ method }} {{ path }}
+#2 🧭 🚀
+#3 🚏 🏃
+#4 🎮 🎬
+#5 🤷 ¯\_(ツ)_/¯</pre>
+</main>
+</body>
+</html>

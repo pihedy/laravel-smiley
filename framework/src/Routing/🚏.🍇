@@ -1,0 +1,64 @@
+📗
+  🚏 One route: a method, a URI with `{params}`, a controller and an action.
+📗
+🐇 🚏 🍇
+  🖍🆕 verb 🔡
+  🖍🆕 uri 🔡
+  🖍🆕 controller 🎮
+  🖍🆕 action 🔡
+
+  🆕 🍼 verb 🔡 🍼 uri 🔡 🍼 controller 🎮 🍼 action 🔡 🍇🍉
+
+  ❗️ 🚦 ➡️ 🔡 🍇
+    ↩️ verb
+  🍉
+
+  ❗️ 📍 ➡️ 🔡 🍇
+    ↩️ uri
+  🍉
+
+  📗 `👥@show`, like the Action column of route:list. 📗
+  ❗️ 🏷 ➡️ 🔡 🍇
+    ↩️ 🔤🧲🏷 controller❗️🧲@🧲action🧲🔤
+  🍉
+
+  📗 Splits a path into its non-empty segments. 📗
+  🐇❗️ 🧱 path 🔡 ➡️ 🍨🐚🔡🍆 🍇
+    🆕🍨🐚🔡🍆❗️ ➡️ 🖍🆕 out
+    🔂 segment 🔫 path 🔤/🔤❗️ 🍇
+      ↪️ 📐 segment❗️ ▶️ 0 🍇
+        🐻 out segment❗️
+      🍉
+    🍉
+    ↩️ out
+  🍉
+
+  📗
+    Matches *path* against this route's URI. Returns the route parameters,
+    or no value when the path does not match.
+  📗
+  ❗️ 🎯 path 🔡 ➡️ 🍬🍯🐚🔡🍆 🍇
+    🧱🐇🚏 uri❗️ ➡️ want
+    🧱🐇🚏 path❗️ ➡️ got
+    ↪️ ❎ 📏want❓ 🙌 📏got❓❗️ 🍇
+      ↩️ 🤷‍♀️
+    🍉
+    🆕🍯🐚🔡🍆❗️ ➡️ 🖍🆕 params
+    🔂 i 🆕⏩ 0 📏want❓❗️ 🍇
+      🐽 want i❗️ ➡️ w
+      🐽 got i❗️ ➡️ g
+      ↪️ 🎼 w 🔤{🔤❗️ 🤝 ⛳ w 🔤}🔤❗️ 🍇
+        g ➡️ 🐽 params 🔪 w 1 📐 w❗️ ➖ 2❗️❗️
+      🍉
+      🙅↪️ ❎ w 🙌 g❗️ 🍇
+        ↩️ 🤷‍♀️
+      🍉
+    🍉
+    ↩️ params
+  🍉
+
+  📗 Hands the request to the controller. 📗
+  ❗️ 🏃 request 📨 ➡️ 📤 🚧🚧 🍇
+    ↩️ 🔺🎬 controller action request❗️
+  🍉
+🍉

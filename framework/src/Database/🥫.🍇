@@ -1,0 +1,128 @@
+📗
+  🥫 The database. One table is one tab-separated file in `DB_DATABASE`.
+  The first line holds the column names. `id` is auto-incrementing,
+  in the sense that we count.
+📗
+🐇 🥫 🍇
+  🖍🆕 table 🔡
+
+  🆕 🍼 table 🔡 🍇🍉
+
+  📗 Where the table lives. 📗
+  ❗️ 📍 ➡️ 🔡 🍇
+    🌳🐇🧰 🔤DB_DATABASE🔤 🔤database/data🔤❗️ ➡️ directory
+    ↩️ 🔤🧲directory🧲/🧲table🧲.tsv🔤
+  🍉
+
+  📗 The lines of the table file, header first. 📗
+  ❗️ 📄 ➡️ 🍨🐚🔡🍆 🚧🚧 🍇
+    🆗 raw 📇🐇📄 📍👇❗️❗️ 🍇
+      ↪️ 🔡 raw❗️ ➡️ text 🍇
+        ↩️ 🔫 text 🔤❌n🔤❗️
+      🍉
+    🍉
+    🙅 error 🍇🍉
+    🚨 🆕💥 500 🔤Table [🧲table🧲] does not exist. Did you run 😁tisan migrate?🔤❗️
+  🍉
+
+  📗 The column names. 📗
+  ❗️ 🧬 ➡️ 🍨🐚🔡🍆 🚧🚧 🍇
+    ↩️ 🔫 🐽 🔺📄👇❗️ 0❗️ 🔤❌t🔤❗️
+  🍉
+
+  📗 Every row, as a dictionary. SELECT * without the WHERE. 📗
+  ❗️ 📚 ➡️ 🍨🐚🍯🐚🔡🍆🍆 🚧🚧 🍇
+    🔺📄👇❗️ ➡️ lines
+    🔫 🐽 lines 0❗️ 🔤❌t🔤❗️ ➡️ columns
+    🆕🍨🐚🍯🐚🔡🍆🍆❗️ ➡️ 🖍🆕 rows
+    🔂 i 🆕⏩ 1 📏lines❓❗️ 🍇
+      🐽 lines i❗️ ➡️ line
+      ↪️ 📐 line❗️ ▶️ 0 🍇
+        🔫 line 🔤❌t🔤❗️ ➡️ values
+        🆕🍯🐚🔡🍆❗️ ➡️ 🖍🆕 row
+        🔂 c 🆕⏩ 0 📏columns❓❗️ 🍇
+          ↪️ c ◀️ 📏values❓ 🍇
+            🐽 values c❗️ ➡️ 🐽 row 🐽 columns c❗️❗️
+          🍉
+        🍉
+        🐻 rows row❗️
+      🍉
+    🍉
+    ↩️ rows
+  🍉
+
+  📗 WHERE id = ?. A full table scan, the way nature intended. 📗
+  ❗️ 🔎 id 🔡 ➡️ 🍬🍯🐚🔡🍆 🚧🚧 🍇
+    🔂 row 🔺📚👇❗️ 🍇
+      ↪️ 🐽 row 🔤id🔤❗️ ➡️ rowId 🍇
+        ↪️ rowId 🙌 id 🍇
+          ↩️ row
+        🍉
+      🍉
+    🍉
+    ↩️ 🤷‍♀️
+  🍉
+
+  📗 INSERT. Returns the new id. 📗
+  ❗️ 💾 values 🍯🐚🔡🍆 ➡️ 🔡 🚧🚧 🍇
+    🔺📄👇❗️ ➡️ lines
+    🔫 🐽 lines 0❗️ 🔤❌t🔤❗️ ➡️ columns
+    0 ➡️ 🖍🆕 maxId
+    🔂 row 🔺📚👇❗️ 🍇
+      ↪️ 🐽 row 🔤id🔤❗️ ➡️ rowId 🍇
+        ↪️ 🔢 rowId 10❗️ ➡️ n 🍇
+          ↪️ n ▶️ maxId 🍇
+            n ➡️ 🖍maxId
+          🍉
+        🍉
+      🍉
+    🍉
+    🔤🧲maxId ➕ 1🧲🔤 ➡️ id
+
+    🆕🍨🐚🔡🍆❗️ ➡️ 🖍🆕 cells
+    🔂 column columns 🍇
+      ↪️ column 🙌 🔤id🔤 🍇
+        🐻 cells id❗️
+      🍉
+      🙅↪️ 🐽 values column❗️ ➡️ value 🍇
+        🔄🐇🧰 value 🔤❌t🔤 🔤 🔤❗️ ➡️ 🖍🆕 clean
+        🔄🐇🧰 clean 🔤❌n🔤 🔤 🔤❗️ ➡️ 🖍clean
+        🔄🐇🧰 clean 🔤❌r🔤 🔤 🔤❗️ ➡️ 🖍clean
+        🐻 cells clean❗️
+      🍉
+      🙅 🍇
+        🐻 cells 🔤🔤❗️
+      🍉
+    🍉
+
+    🆕🍨🐚🔡🍆❗️ ➡️ 🖍🆕 kept
+    🔂 line lines 🍇
+      ↪️ 📐 line❗️ ▶️ 0 🍇
+        🐻 kept line❗️
+      🍉
+    🍉
+    🐻 kept 🆕🔡 cells 🔤❌t🔤❗️❗️
+    🆕🔡 kept 🔤❌n🔤❗️ ➡️ joined
+    🔺💽👇 🔤🧲joined🧲❌n🔤❗️
+    ↩️ id
+  🍉
+
+  📗 CREATE TABLE. Also DROP TABLE, since it overwrites. 📗
+  ❗️ 🧨 columns 🍨🐚🔡🍆 🚧🚧 🍇
+    🌳🐇🧰 🔤DB_DATABASE🔤 🔤database/data🔤❗️ ➡️ directory
+    🆗 📁🕊📑 directory❗️ 🍇🍉 🙅 exists 🍇🍉
+    🆕🔡 columns 🔤❌t🔤❗️ ➡️ header
+    🔺💽👇 🔤🧲header🧲❌n🔤❗️
+  🍉
+
+  📗
+    Writes the whole table file. The 🆗 is not optional: reraising the
+    files package's 🚧🔸↕️ with 🔺 crashes the compiler's code generator.
+  📗
+  ❗️ 💽 text 🔡 🚧🚧 🍇
+    🆗 📻🐇📄 📍👇❗️ 📇 text❗️❗️ 🍇🍉
+    🙅 error 🍇
+      🚨 🆕💥 500 🔤Could not write table [🧲table🧲]: 🧲💬 error❗️🧲🔤❗️
+    🍉
+  🍉
+🍉

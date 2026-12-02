@@ -1,0 +1,44 @@
+📗
+  🧭 The router. Route::get() is 👀, Route::post() is 📮.
+📗
+🐇 🧭 🍇
+  🖍🆕 routes 🍨🐚🚏🍆
+
+  🆕 🍇
+    🆕🍨🐚🚏🍆❗️ ➡️ 🖍routes
+  🍉
+
+  📗 Route::get(). 👀 because GET only looks. 📗
+  ❗️ 👀 uri 🔡 controller 🎮 action 🔡 🍇
+    🐻 routes 🆕🚏 🔤GET🔤 uri controller action❗️❗️
+  🍉
+
+  📗 Route::post(). 📮 because you send it something. 📗
+  ❗️ 📮 uri 🔡 controller 🎮 action 🔡 🍇
+    🐻 routes 🆕🚏 🔤POST🔤 uri controller action❗️❗️
+  🍉
+
+  📗 Every registered route, in order. 📗
+  ❗️ 📜 ➡️ 🍨🐚🚏🍆 🍇
+    ↩️ routes
+  🍉
+
+  📗 Finds the route for *request* and runs it. 404 and 405 are 💥. 📗
+  ❗️ 🚀 request 📨 ➡️ 📤 🚧🚧 🍇
+    👎 ➡️ 🖍🆕 pathMatched
+    🔂 route routes 🍇
+      ↪️ 🎯 route 📍 request❗️❗️ ➡️ params 🍇
+        👍 ➡️ 🖍pathMatched
+        🚦 request❗️ ➡️ verb
+        ↪️ 🚦 route❗️ 🙌 verb 👐 🚦 route❗️ 🙌 🔤GET🔤 🤝 verb 🙌 🔤HEAD🔤 🍇
+          📌 request params❗️
+          ↩️ 🔺🏃 route request❗️
+        🍉
+      🍉
+    🍉
+    ↪️ pathMatched 🍇
+      🚨 🆕💥 405 🔤The 🧲🚦 request❗️🧲 method is not supported for route 🧲📍 request❗️🧲.🔤❗️
+    🍉
+    🚨 🆕💥 404 🔤Not Found🔤❗️
+  🍉
+🍉
