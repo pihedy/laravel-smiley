@@ -15,6 +15,14 @@
 
 **Write once. Read never.**
 
+<table><tr><td align="center">
+
+🤖 **Real vibe coders don't read code anyway.**<br>
+So why on earth is it still made of **letters**? 🔤❌<br>
+<sub>We removed them. You won't notice. That's the point. 😁</sub>
+
+</td></tr></table>
+
 [About](#about-laravel-smiley) ·
 [Why Emojicode?](#why-emojicode) ·
 [A Taste](#a-taste-of-laravel-smiley) ·
