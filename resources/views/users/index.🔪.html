@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>👥 Users</title>
+<style>
+  body { margin: 0; background: #fff8e1; color: #3b2f00; font-family: system-ui, sans-serif; }
+  main { max-width: 48rem; margin: 0 auto; padding: 2rem; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: .75rem; overflow: hidden; }
+  th, td { padding: .7rem 1rem; text-align: left; border-bottom: 1px solid #ffe082; }
+  th { background: #ffca28; }
+  a { color: #8d5b00; }
+  form { margin-top: 2rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+  input { padding: .6rem; border: 1px solid #ffca28; border-radius: .5rem; flex: 1; }
+  button { padding: .6rem 1.2rem; border: 0; border-radius: .5rem; background: #ffca28; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="/">😁 Home</a></p>
+  <h1>👥 Users <small>({{ count }})</small></h1>
+  <table>
+    <thead><tr><th>🆔</th><th>👤 Name</th><th>📧 Email</th></tr></thead>
+    <tbody>
+      {!! rows !!}
+    </tbody>
+  </table>
+  <form method="post" action="/users">
+    <input name="name" placeholder="👤 Name">
+    <input name="email" placeholder="📧 Email">
+    <button type="submit">✨ Create</button>
+  </form>
+</main>
+</body>
+</html>

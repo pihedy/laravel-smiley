@@ -1,0 +1,80 @@
+📗
+  📤 The HTTP response.
+📗
+🐇 📤 🍇
+  🖍🆕 status 🔢
+  🖍🆕 body 🔡
+  🖍🆕 headers 🔡
+
+  🆕 🍼 status 🔢 🍼 body 🔡 contentType 🔡 🍇
+    🔤Content-Type: 🧲contentType🧲❌r❌n🔤 ➡️ 🖍headers
+  🍉
+
+  📗 response($html). 📗
+  🐇❗️ 📃 html 🔡 ➡️ 📤 🍇
+    ↩️ 🆕📤 200 html 🔤text/html; charset=utf-8🔤❗️
+  🍉
+
+  📗 response()->json(). You bring the JSON, we bring the header. 📗
+  🐇❗️ 🧾 json 🔡 status 🔢 ➡️ 📤 🍇
+    ↩️ 🆕📤 status json 🔤application/json🔤❗️
+  🍉
+
+  📗 redirect($location). 📗
+  🐇❗️ 🔀 location 🔡 ➡️ 📤 🍇
+    🆕📤 302 🔤🔤 🔤text/html; charset=utf-8🔤❗️ ➡️ response
+    🎩 response 🔤Location: 🧲location🧲🔤❗️
+    ↩️ response
+  🍉
+
+  📗 view($name, $data). 📗
+  🐇❗️ 🎨 name 🔡 data 🍯🐚🔡🍆 ➡️ 📤 🚧🚧 🍇
+    ↩️ 📃🐇📤 🔺🎨🐇🔪 name data❗️❗️
+  🍉
+
+  📗 The reason phrase for a status code. 📗
+  🐇❗️ 📛 status 🔢 ➡️ 🔡 🍇
+    ↪️ status 🙌 200 🍇 ↩️ 🔤OK🔤 🍉
+    ↪️ status 🙌 201 🍇 ↩️ 🔤Created🔤 🍉
+    ↪️ status 🙌 302 🍇 ↩️ 🔤Found🔤 🍉
+    ↪️ status 🙌 400 🍇 ↩️ 🔤Bad Request🔤 🍉
+    ↪️ status 🙌 404 🍇 ↩️ 🔤Not Found🔤 🍉
+    ↪️ status 🙌 405 🍇 ↩️ 🔤Method Not Allowed🔤 🍉
+    ↪️ status 🙌 418 🍇 ↩️ 🔤I'm a teapot🔤 🍉
+    ↪️ status 🙌 419 🍇 ↩️ 🔤Page Expired🔤 🍉
+    ↪️ status 🙌 422 🍇 ↩️ 🔤Unprocessable Content🔤 🍉
+    ↩️ 🔤Internal Server Error🔤
+  🍉
+
+  📗 Adds a raw header line, like `X-Vibe: 😁`. 📗
+  ❗️ 🎩 line 🔡 🍇
+    🔤🧲headers🧲🧲line🧲❌r❌n🔤 ➡️ 🖍headers
+  🍉
+
+  📗
+    Sets the status code. Not fluent: returning 👇 hands back an object
+    the compiler has already released.
+  📗
+  ❗️ 🚦 code 🔢 🍇
+    code ➡️ 🖍status
+  🍉
+
+  📗 The status code. 📗
+  ❓ 🚦 ➡️ 🔢 🍇
+    ↩️ status
+  🍉
+
+  📗 The whole response as it goes over the wire. 📗
+  ❗️ 🔡 ➡️ 🔡 🍇
+    ↩️ 🔤🧲🔝👇❗️🧲🧲body🧲🔤
+  🍉
+
+  📗 Everything but the body. All a HEAD request gets. 📗
+  ❗️ 🔝 ➡️ 🔡 🍇
+    🆕🔠❗️ ➡️ out
+    🐻 out 🔤HTTP/1.1 🧲status🧲 🧲📛🐇📤 status❗️🧲❌r❌n🔤❗️
+    🐻 out headers❗️
+    🐻 out 🔤Content-Length: 🧲📐 body❗️🧲❌r❌nConnection: close❌r❌n❌r❌n🔤❗️
+    ↩️ 🔡 out❗️
+  🍉
+🍉

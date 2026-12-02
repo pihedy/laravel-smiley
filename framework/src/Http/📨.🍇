@@ -1,0 +1,96 @@
+📗
+  📨 The HTTP request. Illuminate\Http\Request, minus the ASCII.
+📗
+🐇 📨 🍇
+  🖍🆕 verb 🔡
+  🖍🆕 path 🔡
+  🖍🆕 body 🔡
+  🖍🆕 headers 🍯🐚🔡🍆
+  🖍🆕 inputs 🍯🐚🔡🍆
+  🖍🆕 params 🍯🐚🔡🍆
+
+  🆕 🍼 verb 🔡 target 🔡 🍼 headers 🍯🐚🔡🍆 🍼 body 🔡 🍇
+    🔫 target 🔤?🔤❗️ ➡️ parts
+    🚿🐇🧰 🐽 parts 0❗️ 👎❗️ ➡️ 🖍path
+    🆕🍯🐚🔡🍆❗️ ➡️ 🖍params
+
+    📬🐇🧰 🧷🐇🧰 parts 1 🔤?🔤❗️❗️ ➡️ 🖍🆕 merged
+    ↪️ 🐽 headers 🔤content-type🔤❗️ ➡️ contentType 🍇
+      ↪️ 🎼 contentType 🔤application/x-www-form-urlencoded🔤❗️ 🍇
+        📬🐇🧰 body❗️ ➡️ form
+        🔂 key 🐙 form❗️ 🍇
+          🍺 🐽 form key❗️ ➡️ 🐽 merged key❗️
+        🍉
+      🍉
+    🍉
+    merged ➡️ 🖍inputs
+  🍉
+
+  📗 Parses the head of a raw HTTP/1.1 request. 📗
+  🐇❗️ 🧪 head 🔡 body 🔡 ➡️ 📨 🍇
+    🔫 head 🔤❌r❌n🔤❗️ ➡️ lines
+    🔫 🐽 lines 0❗️ 🔤 🔤❗️ ➡️ requestLine
+    🔤GET🔤 ➡️ 🖍🆕 verb
+    🔤/🔤 ➡️ 🖍🆕 target
+    ↪️ 📏requestLine❓ ▶️🙌 2 🍇
+      📫 🐽 requestLine 0❗️❗️ ➡️ 🖍verb
+      🐽 requestLine 1❗️ ➡️ 🖍target
+    🍉
+    🆕🍯🐚🔡🍆❗️ ➡️ 🖍🆕 headers
+    🔂 i 🆕⏩ 1 📏lines❓❗️ 🍇
+      🔫 🐽 lines i❗️ 🔤:🔤❗️ ➡️ kv
+      ↪️ 📏kv❓ ▶️🙌 2 🍇
+        🔧 🧷🐇🧰 kv 1 🔤:🔤❗️❗️ ➡️ 🐽 headers 📪 🔧 🐽 kv 0❗️❗️❗️❗️
+      🍉
+    🍉
+    ↩️ 🆕📨 verb target headers body❗️
+  🍉
+
+  📗 The HTTP method. 🚦 because it decides where you go. 📗
+  ❗️ 🚦 ➡️ 🔡 🍇
+    ↩️ verb
+  🍉
+
+  📗 The path, without the query string. 📗
+  ❗️ 📍 ➡️ 🔡 🍇
+    ↩️ path
+  🍉
+
+  📗 The raw body. 📗
+  ❗️ 🍖 ➡️ 🔡 🍇
+    ↩️ body
+  🍉
+
+  📗 $request->input(): query string and form body. 📗
+  ❗️ 📥 key 🔡 ➡️ 🍬🔡 🍇
+    ↩️ 🐽 inputs key❗️
+  🍉
+
+  📗 $request->route('id'). 📗
+  ❗️ 📎 key 🔡 ➡️ 🍬🔡 🍇
+    ↩️ 🐽 params key❗️
+  🍉
+
+  📗 Called by the router with the route parameters. 📗
+  ❗️ 📌 newParams 🍯🐚🔡🍆 🍇
+    newParams ➡️ 🖍params
+  🍉
+
+  📗 $request->header(). Header names are case-insensitive. 📗
+  ❗️ 🎩 name 🔡 ➡️ 🍬🔡 🍇
+    ↩️ 🐽 headers 📪 name❗️❗️
+  🍉
+
+  📗 $request->expectsJson(). 📗
+  ❓ 🧾 ➡️ 👌 🍇
+    ↪️ 🎼 path 🔤/api/🔤❗️ 🍇
+      ↩️ 👍
+    🍉
+    ↪️ 🐽 headers 🔤accept🔤❗️ ➡️ accept 🍇
+      ↪️ 🔍 accept 🔤json🔤❗️ ➡️ index 🍇
+        ↩️ 👍
+      🍉
+    🍉
+    ↩️ 👎
+  🍉
+🍉

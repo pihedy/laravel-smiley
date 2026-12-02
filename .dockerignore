@@ -1,0 +1,6 @@
+.git
+build
+.env
+bootstrap/cache/*
+database/data/*
+storage/framework/testing/*

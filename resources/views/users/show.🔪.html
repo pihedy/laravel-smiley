@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>👤 {{ name }}</title>
+<style>
+  body { margin: 0; background: #fff8e1; color: #3b2f00; font-family: system-ui, sans-serif; }
+  main { max-width: 40rem; margin: 0 auto; padding: 2rem; }
+  dl { background: #fff; border-radius: .75rem; padding: 1.5rem; display: grid; grid-template-columns: auto 1fr; gap: .6rem 1.5rem; }
+  dt { font-weight: 600; }
+  a { color: #8d5b00; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="/users">👥 All users</a></p>
+  <h1>👤 {{ name }}</h1>
+  <dl>
+    <dt>🆔 ID</dt><dd>{{ id }}</dd>
+    <dt>📧 Email</dt><dd>{{ email }}</dd>
+    <dt>🕰️ Created</dt><dd>{{ created_at }} <small>(seconds since 1970, as nature intended)</small></dd>
+  </dl>
+</main>
+</body>
+</html>

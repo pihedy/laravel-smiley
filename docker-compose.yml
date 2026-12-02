@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    platform: linux/amd64
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    volumes:
+      - .:/app
+    tty: true

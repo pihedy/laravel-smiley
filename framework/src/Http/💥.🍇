@@ -1,0 +1,62 @@
+📗
+  💥 HttpException. abort(404) is `🚨 🆕💥 404 🔤…🔤❗️`.
+📗
+🐇 💥 🚧 🍇
+  🖍🆕 status 🔢
+
+  🆕 🍼 status 🔢 message 🔡 🍇
+    ⤴️🆕 message❗️
+  🍉
+
+  ❓ 🚦 ➡️ 🔢 🍇
+    ↩️ status
+  🍉
+
+  📗 Every status code deserves an emoji. 📗
+  🐇❗️ 🎭 status 🔢 ➡️ 🔡 🍇
+    ↪️ status 🙌 400 🍇 ↩️ 🔤🤨🔤 🍉
+    ↪️ status 🙌 404 🍇 ↩️ 🔤🤷🔤 🍉
+    ↪️ status 🙌 405 🍇 ↩️ 🔤🙅🔤 🍉
+    ↪️ status 🙌 418 🍇 ↩️ 🔤🫖🔤 🍉
+    ↪️ status 🙌 419 🍇 ↩️ 🔤⌛🔤 🍉
+    ↪️ status 🙌 422 🍇 ↩️ 🔤🧐🔤 🍉
+    ↩️ 🔤🔥🔤
+  🍉
+
+  📗
+    The exception handler. Turns any 🚧 into a response: JSON for the API,
+    the 💥 error page for everyone else.
+  📗
+  🐇❗️ 🚑 error 🚧 request 📨 ➡️ 📤 🍇
+    500 ➡️ 🖍🆕 status
+    ↪️ 🔲 error 💥 ➡️ http 🍇
+      🚦 http❓ ➡️ 🖍status
+    🍉
+    💬 error❗️ ➡️ message
+    🎭🐇💥 status❗️ ➡️ emoji
+    📛🐇📤 status❗️ ➡️ title
+
+    ↪️ 🧾 request❓ 🍇
+      🧾🐇🧰 message❗️ ➡️ json
+      ↩️ 🧾🐇📤 🔤{"message":"🧲json🧲","emoji":"🧲emoji🧲"}🔤 status❗️
+    🍉
+
+    🍿
+      🔤status🔤 ➡️ 🔤🧲status🧲🔤
+      🔤title🔤 ➡️ title
+      🔤message🔤 ➡️ message
+      🔤emoji🔤 ➡️ emoji
+      🔤method🔤 ➡️ 🚦 request❗️
+      🔤path🔤 ➡️ 📍 request❗️
+    🍆 ➡️ data
+
+    🔤🧲emoji🧲 🧲status🧲 🧲message🧲🔤 ➡️ 🖍🆕 html
+    🆗 page 🎨🐇🔪 🔤errors.💥🔤 data❗️ 🍇
+      page ➡️ 🖍html
+    🍉
+    🙅 viewError 🍇🍉
+    📃🐇📤 html❗️ ➡️ response
+    🚦 response status❗️
+    ↩️ response
+  🍉
+🍉

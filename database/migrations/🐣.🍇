@@ -1,0 +1,14 @@
+📗
+  🐣 The migrations. A table hatches if it does not exist yet.
+📗
+🐇 🐣 🍇
+  🐇❗️ 🆙 🚧🚧 🍇
+    🆕🥫 🔤users🔤❗️ ➡️ users
+    ↪️ 📃🕊📑 📍 users❗️❗️ 🍇
+      😀 🔤  🐣 Nothing to migrate. Everything has already hatched.🔤❗️
+      ↩️↩️
+    🍉
+    🔺🧨 users 🍿 🔤id🔤 🔤name🔤 🔤email🔤 🔤created_at🔤 🍆❗️
+    😀 🔤  🐣 create_users_table ........................................ 🐥 DONE🔤❗️
+  🍉
+🍉
