@@ -23,6 +23,10 @@ So why on earth is it still made of **letters**? 🔤❌<br>
 
 </td></tr></table>
 
+🧩 **Part of the movement:** Laravel Smiley is proudly listed in<br>
+**[Laravel for Laravel Ports](https://github.com/pihedy/laravel-for-laravel-ports)**, the collection of Laravel ports nobody asked for.<br>
+<sub>Rust, Go, COBOL, BASIC… and now emoji. Go see the others. 😁</sub>
+
 [About](#about-laravel-smiley) ·
 [Why Emojicode?](#why-emojicode) ·
 [A Taste](#a-taste-of-laravel-smiley) ·
